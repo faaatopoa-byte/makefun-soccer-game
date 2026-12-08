@@ -104,6 +104,14 @@ function stageGoalCelebrationMoment(state) {
   const midfielder = playerById(state, 'ember-3');
   midfielder.celebrate = 2;
 
+  // Keep every player clear of the GOAL banner (x 390-890, y 250-368) so
+  // nobody is cut by it or ghosts through it.
+  placePlayer(state, 'ember-1', 352, 268, 1, 0.2, 82);
+  placePlayer(state, 'ember-2', 445, 455, 1, -0.2, 76);
+  placePlayer(state, 'ember-3', 806, 424, 1, -0.3, 71).celebrate = 2;
+  placePlayer(state, 'tide-3', 706, 212, -1, 0.3, 68);
+  placePlayer(state, 'tide-4', 542, 428, -1, 0.1, 73);
+
   const keeper = playerById(state, 'tide-0');
   keeper.x = 1178;
   keeper.y = 352;
@@ -180,28 +188,32 @@ function stageFullTimeMoment(state) {
   state.crowdJump = 0.8;
   state.crowdPhase = 3.1;
 
-  placePlayer(state, 'ember-0', 300, 400, 1, 0, 70);
-  placePlayer(state, 'ember-1', 470, 320, 1, 0, 66);
-  placePlayer(state, 'ember-2', 500, 460, 1, 0, 62);
-  placePlayer(state, 'ember-3', 640, 380, 1, 0, 58);
-  placePlayer(state, 'ember-4', 760, 340, 1, 0, 55);
+  // The full-time panel sits at x 370-910, y 164-548: both teams gather
+  // outside it, Ember celebrating in two groups either side, so the
+  // celebration is visible around the panel instead of behind it.
+  placePlayer(state, 'ember-0', 150, 330, 1, 0, 70);
+  placePlayer(state, 'ember-1', 240, 420, 1, 0, 66);
+  placePlayer(state, 'ember-2', 310, 300, 1, 0, 62);
+  placePlayer(state, 'ember-3', 1020, 300, -1, 0, 58);
+  placePlayer(state, 'ember-4', 1080, 410, -1, 0, 55);
   for (const player of state.players) {
     if (player.team === 'ember') player.celebrate = 999;
   }
 
-  placePlayer(state, 'tide-0', 1150, 365, -1, 0, 64);
-  placePlayer(state, 'tide-1', 980, 300, -1, 0, 60);
-  placePlayer(state, 'tide-2', 990, 450, -1, 0, 57);
-  placePlayer(state, 'tide-3', 840, 420, -1, 0, 52);
-  placePlayer(state, 'tide-4', 700, 470, -1, 0, 50);
+  placePlayer(state, 'tide-0', 1170, 365, -1, 0, 64);
+  placePlayer(state, 'tide-1', 950, 470, -1, 0, 60);
+  placePlayer(state, 'tide-2', 320, 480, -1, 0, 57);
+  placePlayer(state, 'tide-3', 180, 500, -1, 0, 52);
+  placePlayer(state, 'tide-4', 640, 585, -1, 0, 50);
 
   state.controlledId = 'ember-4';
   state.ball.ownerId = null;
-  state.ball.x = PITCH.centerX;
-  state.ball.y = PITCH.centerY;
+  state.ball.x = 1045;
+  state.ball.y = 360;
   state.ball.z = 0;
   state.ball.vx = 0;
   state.ball.vy = 0;
   state.ball.trail = [];
-  spawnGoalConfetti(state, PITCH.centerX, PITCH.centerY);
+  spawnGoalConfetti(state, PITCH.right - 120, PITCH.centerY);
+  spawnGoalConfetti(state, 230, PITCH.centerY);
 }

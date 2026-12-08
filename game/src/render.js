@@ -31,8 +31,12 @@ export function renderMatchFrame(ctx, state) {
   drawConfetti(ctx, state.confetti);
 
   drawScoreboard(ctx, state);
-  drawStaminaAndCharge(ctx, state, controlledPlayer(state));
-  drawControlsHint(ctx);
+  // The full-time panel owns the end screen: no stamina bar or controls
+  // hint underneath it.
+  if (state.phase !== 'fulltime') {
+    drawStaminaAndCharge(ctx, state, controlledPlayer(state));
+    drawControlsHint(ctx);
+  }
   drawCentreBanner(ctx, state.banner);
 
   if (state.phase === 'fulltime') drawFullTimePanel(ctx, state);
